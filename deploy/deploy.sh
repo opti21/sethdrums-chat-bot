@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Redeploy the chat bot on the VPS from origin/main.
-# Run as the deploy user: /var/www/sethdrums-bot/deploy/deploy.sh
+# Run as the tbi user: /var/www/sethdrums-bot/deploy/deploy.sh
 set -euo pipefail
 
 APP_DIR=/var/www/sethdrums-bot
