@@ -9,13 +9,13 @@ Wants=network-online.target
 
 [Service]
 Type=simple
-User=sethdrums
-Group=sethdrums
+User=tbi
+Group=tbi
 WorkingDirectory=/var/www/sethdrums-bot
 EnvironmentFile=/etc/sethdrums/doppler.env
 Environment=NODE_ENV=production
 # The bot's HTTP server is only a health check, so it stays on loopback.
-ExecStart=/usr/bin/doppler run -- env PORT=3002 /home/sethdrums/.bun/bin/bun run src/index.ts
+ExecStart=/usr/bin/doppler run -- env PORT=3002 /home/tbi/.bun/bin/bun run src/index.ts
 Restart=always
 RestartSec=5
 MemoryMax=512M
