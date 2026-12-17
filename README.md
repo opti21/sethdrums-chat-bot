@@ -16,6 +16,10 @@ pnpm dev
 `pnpm typecheck` runs the TypeScript check. Render builds with
 `pnpm install && pnpm prisma generate` and starts with `bun start`.
 
+To run it on a VPS instead, see `deploy/` here and the runbook in
+the frontend repo's `deploy/README.md`. Only one copy of the bot may run at a
+time.
+
 This project was created using `bun init` in bun v1.1.24. [Bun](https://bun.sh) is a fast all-in-one JavaScript runtime.
 
 ## Queue backend
