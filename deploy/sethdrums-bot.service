@@ -1,0 +1,23 @@
+# /etc/systemd/system/sethdrums-bot.service
+# The Twitch chat bot on the VPS. Same Doppler token as the panel
+# (/etc/sethdrums/doppler.env). Only ONE copy of the bot may run at a time:
+# suspend pepega-chat on Render before starting this.
+[Unit]
+Description=SethDrums Twitch chat bot (Bun)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=deploy
+WorkingDirectory=/var/www/sethdrums-bot
+EnvironmentFile=/etc/sethdrums/doppler.env
+Environment=NODE_ENV=production
+# The bot's HTTP server is only a health check, so it stays on loopback.
+ExecStart=/usr/bin/doppler run -- env PORT=3002 /home/deploy/.bun/bin/bun run src/index.ts
+Restart=always
+RestartSec=5
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target
